@@ -4,8 +4,12 @@ import express, { Request, Response } from 'express';
 import axios from 'axios';
 import { GitHubUser } from './types';
 
+import cors from 'cors';
+
 const app = express();
 const PORT = 3000;
+
+app.use(cors());   //すべてのアクセス元からの通信を許可。
 
 app.get('/user/:username', async(req: Request, res: Response) => {
     const { username } = req.params;
